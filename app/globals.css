@@ -32,7 +32,7 @@
   scroll-behavior: smooth;
   scroll-padding-top: 1rem;
 }
-.dark {
+:is(.dark, :root:has(.morrow-site.dark)) {
   --paper: #0d0f15;
   --ink: #f2f0ea;
   --muted: #bbbcc4;
@@ -686,6 +686,36 @@ h2 {
   }
   .privacy-content {
     padding-block: 2rem 3rem;
+  }
+}
+/* Duo Safari paints its side controls with the root color. Keep the disc
+   in view and blend only the sky and grain into that solid edge. */
+@media (max-width: 740px) and (max-height: 640px) {
+  :root:has(.opening) {
+    --sky-edge: color-mix(in srgb, var(--paper) 72%, var(--wash));
+    background-color: var(--sky-edge);
+  }
+  .morrow-site:has(.opening) {
+    background-image: linear-gradient(
+      to right,
+      transparent 20%,
+      var(--sky-edge)
+    );
+  }
+  .day-art {
+    left: 73%;
+    width: min(48vw, 17rem);
+    z-index: -2;
+  }
+  .opening::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to left, var(--sky-edge), transparent 12vw);
+  }
+  .opening::after {
+    mask-image: linear-gradient(to left, transparent, black 16vw);
   }
 }
 @media (max-width: 375px) {
