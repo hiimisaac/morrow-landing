@@ -696,11 +696,9 @@ h2 {
     background-color: var(--sky-edge);
   }
   .morrow-site:has(.opening) {
-    background-image: linear-gradient(
-      to right,
-      transparent 20%,
-      var(--sky-edge)
-    );
+    background-image:
+      linear-gradient(to top, var(--sky-edge), transparent 6rem),
+      linear-gradient(to right, transparent 20%, var(--sky-edge));
   }
   .day-art {
     left: 73%;
@@ -716,6 +714,17 @@ h2 {
   }
   .opening::after {
     mask-image: linear-gradient(to left, transparent, black 16vw);
+  }
+  /* Safari keeps the same side color while scrolling past Plus. */
+  .membership {
+    background: transparent;
+    color: inherit;
+    --ink: inherit;
+    --paper: inherit;
+    --focus: inherit;
+  }
+  .membership .shell {
+    border-block: 1px solid var(--hair);
   }
 }
 @media (max-width: 375px) {
