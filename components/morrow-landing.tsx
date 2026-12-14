@@ -1,216 +1,186 @@
 'use client';
 
-/* oxlint-disable next/no-img-element -- Screenshots are pre-optimized WebP assets in a static export. */
-/* oxlint-disable next/no-html-link-for-pages -- Static export destinations use native links, without client-router prefetching. */
-/* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- The overflow gallery must support native keyboard scrolling. */
+/* oxlint-disable next/no-img-element -- The native app icon is a small locally hosted asset. */
+/* oxlint-disable next/no-html-link-for-pages -- Static export links also work without JavaScript. */
 
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, Moon, Sun } from 'lucide-react';
-import { Switch } from '@/components/ui/switch';
-import { WeatherMark } from '@/components/weather-glyph';
+import { Moon, Sun } from 'lucide-react';
 import { AppStoreLink } from '@/components/app-store-link';
 import { ProductScreen } from '@/components/product-screen';
-import { APP_STORE_URL } from '@/lib/app-store';
+import {
+  afternoon,
+  chartPath,
+  evening,
+  lastHour,
+  point,
+  sample,
+} from '@/lib/sky';
 
-const features = [
-  {
-    number: '01',
-    label: 'HOUR BY HOUR',
-    title: 'Find your window.',
-    description:
-      'The morning walk. The long way home. See how the next 24 hours unfold, in one clear view.',
-    image: 'hourly-light',
-    alt: 'Morrow’s hourly forecast shows the afternoon warming from 52 to 59 degrees, with sunset at 7:18 PM.',
-    width: 732,
-    height: 464,
-  },
-  {
-    number: '02',
-    label: 'THE DAYS AHEAD',
-    title: 'A little more foresight.',
-    description:
-      'Five days or ten. Highs, lows, and everything in between. Open any day to get closer.',
-    image: 'daily-light',
-    alt: 'The app’s five-day forecast pairs each day’s weather icon with its low and high temperatures.',
-    width: 732,
-    height: 858,
-  },
-  {
-    number: '03',
-    label: 'YOUR PLACES',
-    title: 'Keep your world close.',
-    description:
-      'Home, away, and somewhere you’d rather be. Save your places and take their last forecast offline.',
-    image: 'places-light',
-    alt: 'Morrow’s saved locations screen, showing Pittsburgh’s current conditions and high and low temperatures.',
-    width: 732,
-    height: 1012,
-  },
-];
+const curve = chartPath();
+
+function Daylight({
+  hour,
+  onHour,
+}: {
+  hour: number;
+  onHour: (hour: number) => void;
+}) {
+  const { time, temperature, condition } = sample(hour);
+  const marker = point(hour);
+  return (
+    <div className="timeline">
+      <div className="timeline-caption">
+        <label htmlFor="hour">Sample forecast · °F</label>
+        <span>Slide to change the hour</span>
+      </div>
+      <div className="time-track">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d={curve}
+            stroke="currentColor"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
+            fill="none"
+          />
+        </svg>
+        <div
+          className="marker"
+          style={{ left: marker.x + '%' }}
+          aria-hidden="true"
+        >
+          <span style={{ top: marker.y + '%' }} />
+        </div>
+        <input
+          id="hour"
+          type="range"
+          min="0"
+          max={lastHour}
+          value={hour}
+          aria-valuetext={
+            time + ', ' + temperature + ' degrees Fahrenheit, ' + condition
+          }
+          onChange={(event) => onHour(Number(event.currentTarget.value))}
+        />
+      </div>
+      <div className="hour-labels" aria-hidden="true">
+        {[0, 3, 6, 9, 12, 15, 18].map((value) => (
+          <span key={value} style={{ left: point(value).x + '%' }}>
+            {sample(value).time}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function MorrowLanding() {
-  const [dark, setDark] = useState(false);
+  const [hour, setHour] = useState(afternoon);
+  const { temperature, time, night, condition } = sample(hour);
 
   return (
-    <div className={`morrow-site${dark ? ' dark' : ''}`}>
+    <div className={night ? 'morrow-site dark' : 'morrow-site'}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header shell">
-        <a href="#main" className="wordmark" aria-label="Morrow home">
-          <img src="/favicon.svg" width="34" height="34" alt="" />
-          Morrow
-        </a>
-        <nav className="header-nav" aria-label="Main navigation">
-          <a href="#the-details">The outlook</a>
-        </nav>
-        <div className="header-actions">
-          <div className="appearance-control">
-            <Sun size={16} aria-hidden="true" />
-            <Switch
-              className="appearance-switch"
-              checked={dark}
-              onCheckedChange={setDark}
-              aria-label="Dark appearance"
-            />
-            <Moon size={16} aria-hidden="true" />
-          </div>
-          <a href={APP_STORE_URL} className="header-cta">
-            Download
-            <ArrowRight size={15} aria-hidden="true" />
+      <section className="opening" aria-labelledby="hero">
+        <header className="site-header shell">
+          <a href="/" className="wordmark" aria-label="Morrow home">
+            <img src="/morrow.png" alt="" width="42" height="42" />
+            Morrow
           </a>
-        </div>
-      </header>
-
-      <main id="main">
-        <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="status-dot" /> A fresh outlook on weather
-            </p>
-            <h1 id="hero-title">
-              Your day.
-              <br />
-              <span>Beautifully clear.</span>
-            </h1>
-            <p className="hero-description">
-              Know the hour to head out. See the week taking shape. Morrow puts
-              your whole forecast in perspective, with a little warmth along the
-              way.
-            </p>
-            <div className="hero-conversion">
-              <AppStoreLink />
-              <a className="text-link" href="#the-details">
-                See the app <ArrowDown size={17} aria-hidden="true" />
-              </a>
-            </div>
-            <div className="hero-footnote">
-              <span>Made for your everyday.</span>
-              <span>iPhone and iPad today. Android coming soon.</span>
-            </div>
+          <nav aria-label="Main navigation">
+            <a href="#app">The app</a>
+            <a href="#plus">Morrow Plus</a>
+            <a href="/support">Support</a>
+            <button
+              type="button"
+              className="appearance"
+              aria-label="Night preview"
+              aria-pressed={night}
+              onClick={() => setHour(night ? afternoon : evening)}
+            >
+              {night ? (
+                <Sun size={22} aria-hidden="true" />
+              ) : (
+                <Moon size={21} aria-hidden="true" />
+              )}
+            </button>
+          </nav>
+        </header>
+        <div id="main" tabIndex={-1} className="hero shell">
+          <div className="day-art" aria-hidden="true">
+            <div className="disc" />
+            <div
+              className="clouds"
+              style={{
+                transform: 'translateX(' + (hour - afternoon) * 1.3 + '%)',
+              }}
+            />
           </div>
-          <figure className="hero-product">
-            <div className="product-stage">
-              <ProductScreen dark={dark} />
-            </div>
-            <figcaption>
-              Actual Morrow app <span>·</span> Sample forecast
-            </figcaption>
-          </figure>
-        </section>
-
-        <section
-          className="product-proof shell"
-          id="the-details"
-          aria-labelledby="details-title"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">The details make the day</p>
-              <h2 id="details-title">
-                A quick glance.
-                <br />A complete picture.
-              </h2>
-            </div>
-            <p>
-              From a jacket decision to a weekend away.
-              <br />
-              Beautifully readable. Reassuringly useful.
-            </p>
-          </div>
-          <p className="feature-scroll-hint">
-            Swipe for the full outlook{' '}
-            <ArrowRight size={14} aria-hidden="true" />
-          </p>
-          <section
-            className="feature-grid"
-            tabIndex={0}
-            aria-label="Morrow features"
-          >
-            {features.map((feature) => (
-              <article className="feature-panel" key={feature.number}>
-                <div className="feature-copy">
-                  <p className="feature-label">
-                    <span>{feature.number}</span>
-                    {feature.label}
-                  </p>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                </div>
-                <div className="feature-screen">
-                  <img
-                    src={`/screenshots/${feature.image}.webp`}
-                    width={feature.width}
-                    height={feature.height}
-                    alt={feature.alt}
-                    loading="lazy"
-                  />
-                </div>
-              </article>
-            ))}
-          </section>
-          <p className="proof-note">
-            Screens from the actual app. Forecasts shown are examples.
-          </p>
-        </section>
-
-        <section
-          className="release-section shell"
-          id="download"
-          aria-labelledby="release-title"
-        >
-          <div className="release-art" aria-hidden="true">
-            <WeatherMark kind="clear-day" />
-          </div>
-          <p className="eyebrow">Available now</p>
-          <h2 id="release-title">
-            Meet your new
+          <h1 id="hero">
+            Your day.
             <br />
-            daily outlook.
-          </h2>
-          <p className="release-description">
-            Morrow is ready when you are. Download it free on the App Store.
-            <br />Android is coming soon and still in testing.
-          </p>
-          <AppStoreLink />
+            Beautifully clear.
+          </h1>
+          <div className="reading" aria-hidden="true">
+            <div className="degrees">
+              {temperature}
+              <span>°</span>
+            </div>
+            <div className="conditions">
+              {time} · {condition}
+            </div>
+          </div>
+          <div className="intro">
+            <p>
+              Weather for iPhone and iPad. See the hours ahead and find the
+              right time for the things you love.
+            </p>
+            <AppStoreLink />
+            <small>Free with optional Morrow Plus</small>
+          </div>
+        </div>
+        <div className="shell horizon">
+          <Daylight hour={hour} onHour={setHour} />
+        </div>
+      </section>
+      <main>
+        <ProductScreen night={night} />
+        <section className="membership" id="plus" aria-labelledby="plus-title">
+          <div className="shell">
+            <div>
+              <h2 id="plus-title">Morrow Plus</h2>
+              <p>
+                Forecasts, standard Home Screen widgets and one personal lens
+                are free. No ads or Morrow account required.
+              </p>
+              <AppStoreLink />
+            </div>
+            <div className="billing">
+              <p>
+                Plus adds more personal lenses, Watches and personal lens
+                widgets for your Home Screen and Lock Screen.
+              </p>
+              <p>
+                <strong>$2.99 monthly or $19.99 annually in the US.</strong>{' '}
+                Eligible annual subscribers get seven days free, then pay $19.99
+                per year. Both plans renew automatically until canceled.
+              </p>
+              <a href="/terms">Subscription terms</a>
+            </div>
+          </div>
         </section>
       </main>
-
       <footer className="site-footer shell">
-        <a href="#main" className="wordmark" aria-label="Morrow home">
-          <img src="/favicon.svg" width="28" height="28" alt="" />
-          Morrow
-        </a>
-        <span>© 2026 Morrow. A fresh outlook.</span>
+        <span>© 2026 Morrow</span>
         <div className="footer-links">
           <a href="/support">Support</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
-          <a href="/licenses/Meteocons.txt">Weather artwork</a>
-          <a href="/licenses/Phosphor.txt">Icons</a>
-          <a href="#main" aria-label="Back to top">
-            <ArrowDown className="back-to-top" size={18} />
-          </a>
         </div>
       </footer>
     </div>
