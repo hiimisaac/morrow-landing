@@ -6,13 +6,16 @@ import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Support — Morrow',
-  description: 'Get help with Morrow, including location, forecasts, settings, and Home Screen widgets.',
+  description:
+    'Get help with Morrow, including location, forecasts, widgets, alerts and subscriptions.',
 };
 
 export default function SupportPage() {
   return (
     <div className="morrow-site privacy-page">
-      <a className="skip-link" href="#support">Skip to support</a>
+      <a className="skip-link" href="#support">
+        Skip to support
+      </a>
       <header className="site-header shell privacy-header">
         <a href="/" className="wordmark" aria-label="Morrow home">
           <img src="/favicon.svg" width="34" height="34" alt="" />
@@ -29,7 +32,8 @@ export default function SupportPage() {
           <h1>Morrow support</h1>
           <p className="privacy-lead">Something not looking right?</p>
           <p>
-            Email <a href="mailto:support@hellomorrow.app">support@hellomorrow.app</a>{' '}
+            Email{' '}
+            <a href="mailto:support@hellomorrow.app">support@hellomorrow.app</a>{' '}
             for help or to share feedback. Include your Morrow version, device
             model, iOS version, and what happened. A screenshot and the steps
             that led to the problem help us investigate. Please leave out any
@@ -40,59 +44,90 @@ export default function SupportPage() {
         <section aria-labelledby="location-help">
           <h2 id="location-help">Using a different location</h2>
           <p>
-            Open the location menu to choose a saved place or Add city. City
-            search works without access to your device location. For current
-            location, check Morrow’s location permission in your iPhone or iPad
-            settings and make sure Location Services is on.
+            In 1.0.0, open the location menu to choose a saved place or Add
+            city. In 2.0, open Places and search for a city or airport. Neither
+            version requires location access to search. For weather where you
+            are, turn on Location Services, allow Morrow to use your location
+            while the app is open and return to Morrow.
           </p>
         </section>
         <section aria-labelledby="forecast-help">
           <h2 id="forecast-help">An older or unavailable forecast</h2>
           <p>
-            Morrow needs an internet connection to get new weather. When you are
-            offline, it can show the last saved forecast with its saved date.
-            Check the selected city and the forecast’s date, reconnect, then
-            reopen Morrow to try again.
+            Check the selected place and forecast time. In 1.0.0 you may see the
+            last saved forecast and its date. In 2.0 you can see a saved
+            forecast offline while it covers the current hour. After updating
+            from 1.0.0, connect to the internet for the first Apple Weather
+            forecast. Reconnect and return to the app to try again.
           </p>
         </section>
         <section aria-labelledby="preferences-help">
           <h2 id="preferences-help">Temperature and appearance</h2>
           <p>
-            Open Settings in Morrow to choose System, Fahrenheit, or Celsius.
-            System follows your device’s temperature preference. You can also
-            choose an appearance; All settings includes the Sunset option.
+            In Settings, choose System, Fahrenheit or Celsius in 1.0.0. In 2.0,
+            choose Automatic, Metric or Imperial, or set individual units. Both
+            versions let you change the appearance in Settings.
           </p>
         </section>
         <section aria-labelledby="widget-help">
           <h2 id="widget-help">Home Screen widgets</h2>
           <p>
-            Small and medium widgets use the saved forecast. Open Morrow with an
-            internet connection to load fresh weather. iOS decides when widgets
-            can refresh in the background, so updates do not follow an exact
-            schedule. Check the update time before relying on a widget’s data.
+            Open Morrow with an internet connection, select the place you want
+            and allow its forecast to load. If a widget looks out of date after
+            an update, check the place and forecast in the app. Your device
+            controls when widgets refresh, so changes can take time.
           </p>
         </section>
         <section aria-labelledby="alerts-help">
           <h2 id="alerts-help">Weather alerts</h2>
           <p>
-            Morrow checks National Weather Service alerts for supported U.S.
-            locations while the app is open. Push notification delivery is not
-            enabled in the current iOS builds. Follow official local weather and
+            In 1.0.0, Morrow checks National Weather Service alerts for
+            supported US locations while the app is open. In 2.0, Apple Weather
+            provides alerts where available. Follow official local warnings and
             emergency instructions.
+          </p>
+          <p>
+            If you use optional reminders in 2.0, check the selected place and
+            connect to the internet so Morrow can confirm its time zone and
+            refresh the forecast. Check notification permissions, Focus and
+            Background App Refresh in device settings. Reminders are scheduled
+            locally and can be late or missed.
+          </p>
+        </section>
+        <section aria-labelledby="plus-help">
+          <h2 id="plus-help">Subscriptions and restores</h2>
+          <p>
+            There are no subscriptions in 1.0.0. If Morrow Plus is available in
+            your region in 2.0, use the Apple Account you purchased with. In
+            Morrow, open Settings, choose Morrow Plus, then Restore purchases.
+            If a purchase is pending, check its status with Apple before trying
+            again.
+          </p>
+          <p>
+            You can{' '}
+            <a href="https://apps.apple.com/account/subscriptions">
+              manage or cancel with Apple
+            </a>
+            . Forecasts and standard widgets stay free after Plus ends. Read the{' '}
+            <a href="/terms">pricing and trial terms</a>.
           </p>
         </section>
         <section aria-labelledby="privacy-help">
           <h2 id="privacy-help">Privacy questions</h2>
           <p>
-            Read the <a href="/privacy">privacy policy</a> for how Morrow handles
-            location and weather data. Send privacy questions or requests to{' '}
-            <a href="mailto:privacy@hellomorrow.app">privacy@hellomorrow.app</a>.
+            Read the <a href="/privacy">privacy policy</a> for how Morrow
+            handles location and weather data. Send privacy questions or
+            requests to{' '}
+            <a href="mailto:privacy@hellomorrow.app">privacy@hellomorrow.app</a>
+            .
           </p>
         </section>
       </main>
 
       <footer className="site-footer shell">
-        <a href="/" className="wordmark">Morrow</a>
+        <a href="/" className="wordmark">
+          Morrow
+        </a>
         <span>© 2026 Morrow. A fresh outlook.</span>
         <div className="footer-links">
           <a href="/privacy">Privacy</a>

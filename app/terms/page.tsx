@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="morrow-site privacy-page">
-      <a className="skip-link" href="#terms">Skip to terms of use</a>
+      <a className="skip-link" href="#terms">
+        Skip to terms of use
+      </a>
       <header className="site-header shell privacy-header">
         <a href="/" className="wordmark" aria-label="Morrow home">
           <img src="/favicon.svg" width="34" height="34" alt="" />
@@ -28,15 +30,14 @@ export default function TermsPage() {
           <p className="eyebrow">The fine print</p>
           <h1>Terms of use</h1>
           <p className="privacy-date">
-            Last updated <time dateTime="2026-10-30">October 30, 2026</time>
+            Last updated <time dateTime="2026-12-14">December 14, 2026</time>
           </p>
           <p>
             Morrow is provided by Isaac Barham and licensed to you under Apple’s{' '}
             <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
               Licensed Application End User License Agreement
-            </a>{' '}
-            together with the terms on this page. Where they differ, this page
-            applies.
+            </a>
+            .
           </p>
         </div>
 
@@ -44,41 +45,51 @@ export default function TermsPage() {
           <h2 id="weather-terms">Weather information</h2>
           <p>
             <strong>
-              YOUR USE OF THIS REAL-TIME WEATHER GUIDANCE APPLICATION OR WEBSITE
+              YOUR USE OF THIS REAL TIME WEATHER GUIDANCE APPLICATION OR WEBSITE
               IS AT YOUR SOLE RISK. WEATHER DATA MAY NOT BE ACCURATE.
             </strong>
           </p>
           <p>
-            Forecasts, alerts, radar, routines, Watches, and morning notes are
-            guidance, not safety advice. Follow official local weather and
-            emergency instructions. Forecasts on iPhone come from Apple Weather (
+            Morrow 1.0.0 uses Open-Meteo for weather and the National Weather
+            Service for supported US alerts. Morrow 2.0 uses Apple Weather and
+            its{' '}
             <a href="https://weatherkit.apple.com/legal-attribution.html">
               data sources
             </a>
-            ). U.S. alerts and radar come from the National Weather Service and
-            NOAA.
+            . Forecasts can change. Updates and notifications may be delayed or
+            missed. Follow official local warnings and emergency instructions.
           </p>
         </section>
         <section aria-labelledby="plus-terms">
           <h2 id="plus-terms">Morrow Plus</h2>
           <p>
-            Morrow Plus is optional. It is offered through the App Store as a
-            monthly or annual auto-renewing subscription, or as a one-time
-            Lifetime purchase. The app shows each price before you buy.
+            Morrow 1.0.0 has no subscriptions. In 2.0, forecasts and standard
+            widgets remain free. Where available, Morrow Plus is an optional App
+            Store subscription for additional personalized features.
           </p>
           <p>
-            Payment is charged to your Apple Account when you confirm the
-            purchase. A subscription renews automatically unless you turn off
-            automatic renewal at least 24 hours before the current period ends.
-            Renewal is charged within the 24 hours before it ends. Manage or
-            cancel your subscription in your Apple Account settings. If a free trial is offered, any unused
-            part of it ends when you buy a subscription. Apple handles refunds.
+            In the US, Plus costs $2.99 per month or $19.99 per year. The
+            monthly plan has no free trial. Eligible annual subscribers get
+            seven days free, then pay $19.99 per year unless canceled. The App
+            Store shows your local price and trial eligibility before purchase.
+          </p>
+          <p>
+            Apple charges your Apple Account when you confirm a purchase or when
+            a free trial ends. Both plans renew automatically. To avoid the next
+            charge, cancel at least 24 hours before the trial or current billing
+            period ends. You can{' '}
+            <a href="https://apps.apple.com/account/subscriptions">
+              manage or cancel your subscription with Apple
+            </a>
+            . Deleting the app does not cancel your subscription. Apple handles{' '}
+            <a href="https://reportaproblem.apple.com/">refund requests</a>.
           </p>
         </section>
         <section aria-labelledby="contact-terms">
           <h2 id="contact-terms">Contact</h2>
           <p>
-            Email <a href="mailto:support@hellomorrow.app">support@hellomorrow.app</a>{' '}
+            Email{' '}
+            <a href="mailto:support@hellomorrow.app">support@hellomorrow.app</a>{' '}
             with questions about these terms. The{' '}
             <a href="/privacy">privacy policy</a> explains how Morrow handles
             information.
@@ -87,7 +98,9 @@ export default function TermsPage() {
       </main>
 
       <footer className="site-footer shell">
-        <a href="/" className="wordmark">Morrow</a>
+        <a href="/" className="wordmark">
+          Morrow
+        </a>
         <span>© 2026 Morrow. A fresh outlook.</span>
         <div className="footer-links">
           <a href="/privacy">Privacy</a>
