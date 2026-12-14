@@ -17,7 +17,7 @@ export default function TermsPage() {
       </a>
       <header className="site-header shell privacy-header">
         <a href="/" className="wordmark" aria-label="Morrow home">
-          <img src="/favicon.svg" width="34" height="34" alt="" />
+          <img src="/morrow.png" width="34" height="34" alt="" />
           Morrow
         </a>
         <a href="/" className="privacy-back">
@@ -27,7 +27,6 @@ export default function TermsPage() {
 
       <main id="terms" className="privacy-content shell">
         <div className="privacy-intro">
-          <p className="eyebrow">The fine print</p>
           <h1>Terms of use</h1>
           <p className="privacy-date">
             Last updated <time dateTime="2026-12-14">December 14, 2026</time>
@@ -98,10 +97,7 @@ export default function TermsPage() {
       </main>
 
       <footer className="site-footer shell">
-        <a href="/" className="wordmark">
-          Morrow
-        </a>
-        <span>© 2026 Morrow. A fresh outlook.</span>
+        <span>© 2026 Morrow</span>
         <div className="footer-links">
           <a href="/privacy">Privacy</a>
           <a href="/support">Support</a>

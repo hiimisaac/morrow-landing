@@ -4,8 +4,8 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Morrow — Your day. Beautifully clear.',
   description:
-    'Know the hour to head out. See the week taking shape. Morrow is a beautifully clear weather app for iPhone and iPad, with Android coming soon.',
-  icons: { icon: '/favicon.svg' },
+    'Explore the forecast through six Lenses and find time for the things you love with My Day. Free for iPhone and iPad, with optional Morrow Plus.',
+  icons: { icon: '/morrow.png' },
 };
 
 export default function RootLayout({

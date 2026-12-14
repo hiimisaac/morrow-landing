@@ -18,7 +18,7 @@ export default function SupportPage() {
       </a>
       <header className="site-header shell privacy-header">
         <a href="/" className="wordmark" aria-label="Morrow home">
-          <img src="/favicon.svg" width="34" height="34" alt="" />
+          <img src="/morrow.png" width="34" height="34" alt="" />
           Morrow
         </a>
         <a href="/" className="privacy-back">
@@ -28,7 +28,6 @@ export default function SupportPage() {
 
       <main id="support" className="privacy-content shell">
         <div className="privacy-intro">
-          <p className="eyebrow">Here to help</p>
           <h1>Morrow support</h1>
           <p className="privacy-lead">Something not looking right?</p>
           <p>
@@ -130,10 +129,7 @@ export default function SupportPage() {
       </main>
 
       <footer className="site-footer shell">
-        <a href="/" className="wordmark">
-          Morrow
-        </a>
-        <span>© 2026 Morrow. A fresh outlook.</span>
+        <span>© 2026 Morrow</span>
         <div className="footer-links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

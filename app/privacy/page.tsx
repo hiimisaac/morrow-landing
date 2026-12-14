@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       </a>
       <header className="site-header shell privacy-header">
         <a href="/" className="wordmark" aria-label="Morrow home">
-          <img src="/favicon.svg" width="34" height="34" alt="" />
+          <img src="/morrow.png" width="34" height="34" alt="" />
           Morrow
         </a>
         <a href="/" className="privacy-back">
@@ -41,7 +41,6 @@ export default function PrivacyPage() {
 
       <main id="privacy-policy" className="privacy-content shell">
         <div className="privacy-intro">
-          <p className="eyebrow">A little clarity</p>
           <h1>Privacy policy</h1>
           <p className="privacy-date">
             Last updated <time dateTime="2026-12-14">December 14, 2026</time>
@@ -67,7 +66,7 @@ export default function PrivacyPage() {
         </div>
 
         <nav className="privacy-contents" aria-label="In this policy">
-          <p className="eyebrow">In this policy</p>
+          <p>In this policy</p>
           <ol>
             {sections.map(([id, title]) => (
               <li key={id}>
@@ -300,10 +299,7 @@ export default function PrivacyPage() {
       </main>
 
       <footer className="site-footer shell">
-        <a href="/" className="wordmark">
-          Morrow
-        </a>
-        <span>© 2026 Morrow. A fresh outlook.</span>
+        <span>© 2026 Morrow</span>
         <div className="footer-links">
           <a href="/support">Support</a>
           <a href="/terms">Terms</a>
