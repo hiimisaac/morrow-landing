@@ -7,7 +7,7 @@ import { ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Support — Morrow',
   description:
-    'Get help with Morrow, including location, forecasts, settings, and Home Screen widgets.',
+    'Get help with Morrow, including location, forecasts, widgets, alerts and subscriptions.',
 };
 
 export default function SupportPage() {
@@ -43,64 +43,77 @@ export default function SupportPage() {
         <section aria-labelledby="location-help">
           <h2 id="location-help">Using a different location</h2>
           <p>
-            In Places, search for a city or airport and tap the result. You can
-            use saved cities without location access. For My Location, check
-            Location Services and allow access while using Morrow. Return to
-            Morrow to refresh. Use Edit in Places to remove a saved city.
+            In 1.0.0, open the location menu to choose a saved place or Add
+            city. In 2.0, open Places and search for a city or airport. Neither
+            version requires location access to search. For weather where you
+            are, turn on Location Services, allow Morrow to use your location
+            while the app is open and return to Morrow.
           </p>
         </section>
         <section aria-labelledby="forecast-help">
           <h2 id="forecast-help">An older or unavailable forecast</h2>
           <p>
-            Updating from 1.0? Your saved cities and preferences carry over.
-            Connect to the internet to get the first Apple Weather forecast.
-            When offline, Morrow can show a saved forecast while it still covers
-            the current hour. Check the selected place, reconnect and return to
-            Forecast. New forecasts need a connection.
+            Check the selected place and forecast time. In 1.0.0 you may see the
+            last saved forecast and its date. In 2.0 you can see a saved
+            forecast offline while it covers the current hour. After updating
+            from 1.0.0, connect to the internet for the first Apple Weather
+            forecast. Reconnect and return to the app to try again.
           </p>
         </section>
         <section aria-labelledby="preferences-help">
-          <h2 id="preferences-help">Units and appearance</h2>
+          <h2 id="preferences-help">Temperature and appearance</h2>
           <p>
-            In Settings, choose Automatic, Metric or Imperial, or change
-            individual units. Sky changes with daylight. Choose Light, Dark or
-            follow your device. In My Day, tap the pencil to adjust your
-            personal lens.
+            In Settings, choose System, Fahrenheit or Celsius in 1.0.0. In 2.0,
+            choose Automatic, Metric or Imperial, or set individual units. Both
+            versions let you change the appearance in Settings.
           </p>
         </section>
         <section aria-labelledby="widget-help">
-          <h2 id="widget-help">Widgets</h2>
+          <h2 id="widget-help">Home Screen widgets</h2>
           <p>
-            Small and medium forecast widgets follow your selected place. Plus
-            also includes a personal lens widget for the Home Screen and
-            rectangular Lock Screen. If weather is missing, open Morrow, select
-            a place and let the forecast load. iOS decides when widgets update.
+            Open Morrow with an internet connection, select the place you want
+            and allow its forecast to load. If a widget looks out of date after
+            an update, check the place and forecast in the app. Your device
+            controls when widgets refresh, so changes can take time.
           </p>
         </section>
         <section aria-labelledby="alerts-help">
-          <h2 id="alerts-help">Watches and weather alerts</h2>
+          <h2 id="alerts-help">Weather alerts</h2>
           <p>
-            Tap the plus button in Watches to choose a rule. Watches require
-            Plus and follow the selected place. If its time zone is unavailable,
-            connect to the internet and return to Morrow. Check notification
-            permission, Focus and Background App Refresh in device settings.
-            Local reminders depend on forecast updates and can be late or
-            missed. The free Forecast shows weather alerts where available.
-            Follow official emergency instructions.
+            In 1.0.0, Morrow checks National Weather Service alerts for
+            supported US locations while the app is open. In 2.0, Apple Weather
+            provides alerts where available. Follow official local warnings and
+            emergency instructions.
+          </p>
+          <p>
+            If you use optional reminders in 2.0, check the selected place and
+            connect to the internet so Morrow can confirm its time zone and
+            refresh the forecast. Check notification permissions, Focus and
+            Background App Refresh in device settings. Reminders are scheduled
+            locally and can be late or missed.
           </p>
         </section>
         <section aria-labelledby="plus-help">
           <h2 id="plus-help">Subscriptions and restores</h2>
           <p>
-            Use the Apple Account you purchased with. Open Settings in Morrow,
-            then Morrow Plus and Restore Purchases. For an active plan, choose
-            Manage subscription or{' '}
+            There are no subscriptions in 1.0.0. If Morrow Plus is available in
+            your region in 2.0, use the Apple Account you purchased with. In
+            Morrow, open Settings, choose Morrow Plus, then Restore purchases.
+            If a purchase is pending, check its status with Apple before trying
+            again.
+          </p>
+          <p>
+            You can{' '}
             <a href="https://apps.apple.com/account/subscriptions">
-              manage it with Apple
+              manage or cancel with Apple
             </a>
-            . Check pending purchases with Apple before trying again. When Plus
-            ends, your first personal lens, forecasts and standard widgets stay
-            free. See <a href="/terms">pricing and trial terms</a>.
+            . On iPhone or iPad, you can also open the Settings app, tap your
+            name, then tap Subscriptions. See{' '}
+            <a href="https://support.apple.com/en-us/118428">
+              Apple’s cancellation instructions
+            </a>{' '}
+            for help. Forecasts and standard widgets stay free after Plus ends.
+            Read the <a href="/terms">pricing and trial terms</a>.
           </p>
         </section>
         <section aria-labelledby="privacy-help">

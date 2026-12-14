@@ -36,8 +36,7 @@ export default function TermsPage() {
             <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
               Licensed Application End User License Agreement
             </a>
-            . This page explains how the weather information and optional
-            subscription work.
+            .
           </p>
         </div>
 
@@ -45,40 +44,43 @@ export default function TermsPage() {
           <h2 id="weather-terms">Weather information</h2>
           <p>
             <strong>
-              YOUR USE OF THIS REAL-TIME WEATHER GUIDANCE APPLICATION OR WEBSITE
+              YOUR USE OF THIS REAL TIME WEATHER GUIDANCE APPLICATION OR WEBSITE
               IS AT YOUR SOLE RISK. WEATHER DATA MAY NOT BE ACCURATE.
             </strong>
           </p>
           <p>
-            Forecasts and weather notices come from Apple Weather and its{' '}
+            Morrow 1.0.0 uses Open-Meteo for weather and the National Weather
+            Service for supported US alerts. Morrow 2.0 uses Apple Weather and
+            its{' '}
             <a href="https://weatherkit.apple.com/legal-attribution.html">
               data sources
             </a>
-            . Morrow uses these forecasts to estimate windows for your plans.
-            Updates and local Watch notifications can be delayed or missed.
-            Follow official local warnings and emergency instructions.
+            . Forecasts can change. Updates and notifications may be delayed or
+            missed. Follow official local warnings and emergency instructions.
           </p>
         </section>
         <section aria-labelledby="plus-terms">
           <h2 id="plus-terms">Morrow Plus</h2>
           <p>
-            The forecast, standard Home Screen widgets and one personal lens are
-            free. Morrow Plus adds more personal lenses, Watches and personal
-            lens widgets. In the US, Plus costs $2.99 per month or $19.99 per
-            year. Eligible annual subscribers get seven days free, then pay
-            $19.99 per year unless canceled. The monthly plan has no trial.
-            Apple shows your local price and eligibility before you confirm.
+            Morrow 1.0.0 has no subscriptions. In 2.0, forecasts and standard
+            widgets remain free. Where available, Morrow Plus is an optional App
+            Store subscription for additional personalized features.
           </p>
           <p>
-            Apple charges your Apple Account at confirmation or when a free
-            trial ends. Subscriptions renew automatically. Apple may charge for
-            renewal within the last 24 hours of each period. To avoid another
-            charge, cancel at least 24 hours before the trial or billing period
-            ends. You can{' '}
+            In the US, Plus costs $2.99 per month or $19.99 per year. The
+            monthly plan has no free trial. Eligible annual subscribers get
+            seven days free, then pay $19.99 per year unless canceled. The App
+            Store shows your local price and trial eligibility before purchase.
+          </p>
+          <p>
+            Apple charges your Apple Account when you confirm a purchase or when
+            a free trial ends. Both plans renew automatically. To avoid the next
+            charge, cancel at least 24 hours before the trial or current billing
+            period ends. You can{' '}
             <a href="https://apps.apple.com/account/subscriptions">
-              manage or cancel through Apple
+              manage or cancel your subscription with Apple
             </a>
-            . Deleting the app does not cancel your plan. Apple handles{' '}
+            . Deleting the app does not cancel your subscription. Apple handles{' '}
             <a href="https://reportaproblem.apple.com/">refund requests</a>.
           </p>
         </section>
