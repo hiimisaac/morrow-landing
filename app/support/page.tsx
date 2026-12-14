@@ -108,8 +108,13 @@ export default function SupportPage() {
             <a href="https://apps.apple.com/account/subscriptions">
               manage or cancel with Apple
             </a>
-            . Forecasts and standard widgets stay free after Plus ends. Read the{' '}
-            <a href="/terms">pricing and trial terms</a>.
+            . On iPhone or iPad, you can also open the Settings app, tap your
+            name, then tap Subscriptions. See{' '}
+            <a href="https://support.apple.com/en-us/118428">
+              Apple’s cancellation instructions
+            </a>{' '}
+            for help. Forecasts and standard widgets stay free after Plus ends.
+            Read the <a href="/terms">pricing and trial terms</a>.
           </p>
         </section>
         <section aria-labelledby="privacy-help">
