@@ -19,7 +19,7 @@ Connect `hiimisaac/morrow-landing` as a **Pages** project and use these settings
 
 Pages installs dependencies from `package-lock.json`. Use the custom settings above instead of a Next.js preset: this project uses Vinext's static export, which writes to `dist/client`.
 
-After the first deployment, add the purchased domain under the Pages project's **Custom domains** tab and follow Cloudflare's DNS instructions. There is no hardcoded domain to replace in the site.
+After the first deployment, add the purchased domain under the Pages project's **Custom domains** tab and follow Cloudflare's DNS instructions. The changelog links back to the production site at `hellomorrow.app`.
 
 References: [Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/), [Node version configuration](https://developers.cloudflare.com/pages/configuration/build-image/), [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
@@ -51,6 +51,26 @@ The app gallery uses [iOS Simulator captures](public/screenshots/README.md). Sel
 - `public/licenses` includes notices for the locally hosted Anton and Instrument Sans fonts.
 
 The existing compiled sample in `public/app-demo` and its capture script are historical. The production build excludes that sample and its old screenshots. Only the new simulator captures appear in the gallery.
+
+## Changelog
+
+Edit [the release notes](lib/changelog.ts) in descending date order. A version
+such as `2.0.1` gets a stable `#v2.0.1` link. Set `preview: true` while a
+version is in testing. The date then means “Updated”. When a version ships,
+remove the preview flag and use the date in [Apple’s version history](https://apps.apple.com/us/app/morrow-daily-weather/id6810489494).
+
+The same `npm run build` produces two static outputs.
+
+- Keep the main Pages project on `dist/client`. Its footer links to `/changelog`.
+- For `changelog.hellomorrow.app`, use a separate Pages project with the same
+  source and build command, output `dist/changelog`. It serves the same entry
+  at `/`. Attach the [custom subdomain](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+  to that project and verify its DNS and HTTPS before shipping the Settings link.
+
+For a local subdomain preview run
+`python3 -m http.server 4174 --bind 127.0.0.1 --directory dist/changelog`.
+Check the version links, including a direct visit to `/#v1.0.0`. The main
+site’s plain-file equivalent is `/changelog.html`.
 
 ## Verification
 
