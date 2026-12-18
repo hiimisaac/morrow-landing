@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Changelog — Morrow',
   alternates: { canonical: 'https://hellomorrow.app/changelog' },
   description:
-    'What changed in Morrow for iPhone and iPad, with release dates, fixes and notes from development.',
+    'New features, settings and fixes in each version of Morrow for iPhone and iPad.',
 };
 
 const home = 'https://hellomorrow.app';
@@ -51,62 +51,38 @@ export default function ChangelogPage() {
       </header>
 
       <main className="shell" id="releases">
-        {releases.map(
-          ({
-            version,
-            date,
-            preview,
-            title,
-            intro,
-            sections,
-            developerNote,
-          }) => (
-            <article
-              key={version}
-              id={'v' + version}
-              aria-labelledby={'title-' + version}
-            >
-              <div className="log-meta">
-                <a
-                  className="log-version"
-                  href={'#v' + version}
-                  aria-label={'Link to version ' + version}
-                >
+        {releases.map(({ version, date, preview, notes }) => (
+          <article
+            key={version}
+            id={'v' + version}
+            aria-labelledby={'title-' + version}
+          >
+            <div className="log-meta">
+              <h2 id={'title-' + version}>
+                <a className="log-version" href={'#v' + version}>
+                  <span className="sr-only">Version </span>
                   {version}
                   <Link2 size={20} aria-hidden="true" />
                 </a>
-                <div>
-                  {preview && <strong>In testing</strong>}
-                  <time dateTime={date}>
-                    {preview && 'Updated '}
-                    {displayDate.format(new Date(date))}
-                  </time>
+              </h2>
+              <div>
+                {preview && <strong>In testing</strong>}
+                <time dateTime={date}>
+                  {preview && 'Updated '}
+                  {displayDate.format(new Date(date))}
+                </time>
+              </div>
+            </div>
+            <div className="log-copy">
+              {notes.map(({ title, description }) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
-              </div>
-              <div className="log-copy">
-                <h2 id={'title-' + version}>
-                  <span className="sr-only">{version} </span>
-                  {title}
-                </h2>
-                <p>{intro}</p>
-                {sections.map(({ heading, changes }) => (
-                  <div className="log-section" key={heading ?? version}>
-                    {heading && <h3>{heading}</h3>}
-                    <ul>
-                      {changes.map((change) => (
-                        <li key={change}>{change}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <aside>
-                  <h3>Under the hood</h3>
-                  <p>{developerNote}</p>
-                </aside>
-              </div>
-            </article>
-          ),
-        )}
+              ))}
+            </div>
+          </article>
+        ))}
       </main>
       <footer className="site-footer shell">
         <a className="privacy-back" href="#top">

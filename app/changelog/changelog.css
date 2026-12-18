@@ -94,53 +94,26 @@
 .log-meta > div {
   margin-top: 0.75rem;
 }
+.log-meta h2 {
+  font-size: inherit;
+  line-height: 1;
+}
 .log-copy {
-  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
-  line-height: 1.58;
+  display: grid;
+  gap: 1.5rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.log-copy h2 {
-  font-size: clamp(2rem, 3.45vw, 2.875rem);
-  line-height: 1.07;
-  margin-bottom: 1rem;
-}
-.log-copy > p {
-  font-size: 1.12em;
-  line-height: 1.45;
-}
-.log-section {
-  margin-top: 1.65rem;
-}
-.log-section h3 {
-  font-size: 1.23em;
-  letter-spacing: -0.025em;
-  margin-bottom: 0.5rem;
-}
-.log-copy ul {
-  list-style: disc;
-  padding-inline-start: 1em;
-  margin-bottom: 2rem;
-}
-.log-copy li {
-  padding-inline-start: 0.4em;
-}
-.log-copy li::marker {
-  color: var(--focus);
-}
-.log-copy li + li {
-  margin-top: 1em;
-}
-.log-copy aside {
-  border-inline-start: 2px solid var(--hot);
-  padding-inline-start: 1.25rem;
-  font-size: 0.94em;
-  color: var(--muted);
-}
 .log-copy h3 {
+  font-size: 1.2em;
   font-weight: 650;
-  font-size: 1.07em;
-  color: var(--ink);
-  margin-bottom: 0.25em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.3em;
+}
+.log-copy p {
+  color: var(--muted);
 }
 .changelog .site-footer {
   border-top: 1px solid var(--hair);
@@ -185,12 +158,6 @@
   .log-meta > div {
     text-align: end;
     margin: 0 0 0 auto;
-  }
-  .log-copy h2 {
-    font-size: 1.95rem;
-  }
-  .log-copy aside {
-    padding-inline-start: 1rem;
   }
 }
 @media (max-width: 420px) {
