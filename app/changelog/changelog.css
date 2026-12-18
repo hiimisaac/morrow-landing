@@ -1,0 +1,201 @@
+.changelog .shell {
+  max-width: 66rem;
+}
+.log-header {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 76% 76%, #ffd59b99, transparent 45%);
+}
+.log-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/sky/grain.webp') repeat 0 0 / 92px;
+  opacity: 0.055;
+  pointer-events: none;
+}
+.log-intro {
+  position: relative;
+  padding-block: clamp(2.25rem, 4.5vw, 4.25rem) 1.5rem;
+}
+.log-sky {
+  position: absolute;
+  z-index: -1;
+  width: min(25%, 15.5rem);
+  aspect-ratio: 1;
+  top: 1%;
+  right: 5%;
+}
+.log-intro h1 {
+  font-size: clamp(3.5rem, 8.4vw, 7rem);
+  letter-spacing: -0.065em;
+}
+.log-intro nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.4rem, 3vw, 2.5rem);
+  margin-top: 2rem;
+  font-weight: 650;
+  font-size: 1rem;
+}
+.log-intro nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding-block: 0.75rem;
+}
+.log-intro nav a:hover {
+  text-decoration: underline;
+}
+.log-intro nav span,
+.log-meta strong {
+  color: var(--focus);
+  font-weight: 650;
+}
+.log-intro nav span {
+  font-size: 0.85em;
+}
+.changelog article {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  gap: 4%;
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+  border-top: 1px solid var(--hair);
+}
+.log-meta {
+  align-self: start;
+  position: sticky;
+  top: 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.log-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--ink);
+  font:
+    400 clamp(3rem, 6vw, 5.25rem) / 1.1 Anton,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.log-version svg {
+  color: var(--muted);
+}
+.log-version:is(:hover, :focus-visible) svg {
+  color: var(--focus);
+}
+.log-meta strong,
+.log-meta time {
+  display: block;
+}
+.log-meta > div {
+  margin-top: 0.75rem;
+}
+.log-copy {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+.log-copy h2 {
+  font-size: clamp(2rem, 3.45vw, 2.875rem);
+  line-height: 1.07;
+  margin-bottom: 1rem;
+}
+.log-copy > p {
+  font-size: 1.12em;
+  line-height: 1.45;
+}
+.log-section {
+  margin-top: 1.65rem;
+}
+.log-section h3 {
+  font-size: 1.23em;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+}
+.log-copy ul {
+  list-style: disc;
+  padding-inline-start: 1em;
+  margin-bottom: 2rem;
+}
+.log-copy li {
+  padding-inline-start: 0.4em;
+}
+.log-copy li::marker {
+  color: var(--focus);
+}
+.log-copy li + li {
+  margin-top: 1em;
+}
+.log-copy aside {
+  border-inline-start: 2px solid var(--hot);
+  padding-inline-start: 1.25rem;
+  font-size: 0.94em;
+  color: var(--muted);
+}
+.log-copy h3 {
+  font-weight: 650;
+  font-size: 1.07em;
+  color: var(--ink);
+  margin-bottom: 0.25em;
+}
+.changelog .site-footer {
+  border-top: 1px solid var(--hair);
+}
+@media (max-width: 740px) {
+  .log-intro {
+    padding-block: 2.55rem 0.75rem;
+  }
+  .log-intro h1 {
+    font-size: 12vw;
+  }
+  .log-sky {
+    width: min(32%, 11.5rem);
+    right: -5%;
+    top: 7%;
+  }
+  .log-intro nav {
+    font-size: 0.9375rem;
+    gap: 0 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .changelog article {
+    display: block;
+    padding-block: 2rem 2.75rem;
+  }
+  .log-meta {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.65rem;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--small);
+    margin-bottom: 1.6rem;
+  }
+  .log-version {
+    font-size: clamp(2.25rem, 11vw, 2.65rem);
+  }
+  .log-version svg {
+    width: 1rem;
+  }
+  .log-meta > div {
+    text-align: end;
+    margin: 0 0 0 auto;
+  }
+  .log-copy h2 {
+    font-size: 1.95rem;
+  }
+  .log-copy aside {
+    padding-inline-start: 1rem;
+  }
+}
+@media (max-width: 420px) {
+  .log-intro nav {
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+}

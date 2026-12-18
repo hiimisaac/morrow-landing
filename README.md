@@ -2,11 +2,17 @@
 
 Morrow 2.0 for iPhone and iPad. [Desktop and mobile previews](docs/previews/README.md).
 
-Built with React, TypeScript, Vinext, and the Sites starter. The production build exports static HTML, CSS, JavaScript, and locally hosted assets for Cloudflare Pages. No API keys or runtime services are required.
+Built with React, TypeScript, Vinext, and the Sites starter. The production build exports static HTML, CSS, JavaScript, and locally hosted assets for Cloudflare. No API keys or runtime services are required.
 
-## Cloudflare Pages
+## Hosting
 
-Connect `hiimisaac/morrow-landing` as a **Pages** project and use these settings:
+The `morrow-landing` Cloudflare Workers Builds integration builds the GitHub
+repository. GitHub Pages is disabled. The changelog uses the same build and
+static output as the homepage.
+
+### Alternative Cloudflare Pages configuration
+
+For a separate Pages deployment, use these settings:
 
 | Setting                | Value                              |
 | ---------------------- | ---------------------------------- |
@@ -19,7 +25,7 @@ Connect `hiimisaac/morrow-landing` as a **Pages** project and use these settings
 
 Pages installs dependencies from `package-lock.json`. Use the custom settings above instead of a Next.js preset: this project uses Vinext's static export, which writes to `dist/client`.
 
-After the first deployment, add the purchased domain under the Pages project's **Custom domains** tab and follow Cloudflare's DNS instructions. There is no hardcoded domain to replace in the site.
+After the first deployment, add the purchased domain under the Pages project's **Custom domains** tab and follow Cloudflare's DNS instructions. The changelog links back to the production site at `hellomorrow.app`.
 
 References: [Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/), [Node version configuration](https://developers.cloudflare.com/pages/configuration/build-image/), [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
@@ -51,6 +57,29 @@ The app gallery uses [iOS Simulator captures](public/screenshots/README.md). Sel
 - `public/licenses` includes notices for the locally hosted Anton and Instrument Sans fonts.
 
 The existing compiled sample in `public/app-demo` and its capture script are historical. The production build excludes that sample and its old screenshots. Only the new simulator captures appear in the gallery.
+
+## Changelog
+
+Edit [the release notes](lib/changelog.ts) in descending date order. A version
+such as `2.0.1` gets a stable `#v2.0.1` link. Set `preview: true` while a
+version is in testing. The date then means “Updated”. When a version ships,
+remove the preview flag and use the date in [Apple’s version history](https://apps.apple.com/us/app/morrow-daily-weather/id6810489494).
+
+The homepage footer links to `/changelog`. The canonical URL is
+`https://hellomorrow.app/changelog`. For the plain file server use
+`/changelog.html`. Check direct links such as `/changelog#v1.0.0`.
+
+### Redirect the subdomain
+
+Once the canonical page is live, configure the `hellomorrow.app` zone.
+
+1. Add a [proxied DNS record](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/)
+   for `changelog`. Use an A record pointing to `192.0.2.1` for this redirect-only hostname.
+2. In [Redirect Rules](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/),
+   match `(http.host eq "changelog.hellomorrow.app")`. Use a static 301 to
+   `https://hellomorrow.app/changelog` and preserve the query string.
+3. Check HTTP and HTTPS on the subdomain, confirm the final page loads
+   and verify that `https://hellomorrow.app/` still shows the homepage.
 
 ## Verification
 

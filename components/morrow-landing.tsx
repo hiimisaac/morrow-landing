@@ -178,6 +178,7 @@ export function MorrowLanding() {
       <footer className="site-footer shell">
         <span>© 2026 Morrow</span>
         <div className="footer-links">
+          <a href="/changelog">Changelog</a>
           <a href="/support">Support</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
