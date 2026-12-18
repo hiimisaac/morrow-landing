@@ -34,9 +34,9 @@ export default function SupportPage() {
             Email{' '}
             <a href="mailto:support@hellomorrow.app">support@hellomorrow.app</a>{' '}
             for help or to share feedback. Include your Morrow version, device
-            model, iOS version, and what happened. A screenshot and the steps
-            that led to the problem help us investigate. Please leave out any
-            personal information we do not need.
+            model, operating system version, and what happened. A screenshot and
+            the steps that led to the problem help us investigate. Please leave
+            out any personal information we do not need.
           </p>
         </div>
 
@@ -44,28 +44,33 @@ export default function SupportPage() {
           <h2 id="location-help">Using a different location</h2>
           <p>
             In 1.0.0, open the location menu to choose a saved place or Add
-            city. In 2.0, open Places and search for a city or airport. Neither
-            version requires location access to search. For weather where you
-            are, turn on Location Services, allow Morrow to use your location
-            while the app is open and return to Morrow.
+            city. In 2.0 and 2.1, open Places and search for a city or airport.
+            You can search without location access. For weather where you are,
+            allow Morrow to use your location while the app is open and return
+            to Morrow. Android only needs approximate location.
           </p>
         </section>
         <section aria-labelledby="forecast-help">
           <h2 id="forecast-help">An older or unavailable forecast</h2>
           <p>
             Check the selected place and forecast time. In 1.0.0 you may see the
-            last saved forecast and its date. In 2.0 you can see a saved
-            forecast offline while it covers the current hour. After updating
-            from 1.0.0, connect to the internet for the first Apple Weather
-            forecast. Reconnect and return to the app to try again.
+            last saved forecast and its date. On iPhone and iPad in 2.0 and 2.1
+            you can see a saved forecast offline while it covers the current
+            hour. After updating from 1.0.0, connect to the internet for the
+            first Apple Weather forecast. Reconnect and return to the app to try
+            again.
+          </p>
+          <p>
+            If you updated from the first Android beta to 2.1, add your places
+            and set your preferences again. The new app does not import them.
           </p>
         </section>
         <section aria-labelledby="preferences-help">
           <h2 id="preferences-help">Temperature and appearance</h2>
           <p>
-            In Settings, choose System, Fahrenheit or Celsius in 1.0.0. In 2.0,
-            choose Automatic, Metric or Imperial, or set individual units. Both
-            versions let you change the appearance in Settings.
+            In Settings, choose System, Fahrenheit or Celsius in 1.0.0. In 2.0
+            and 2.1, choose Automatic, Metric or Imperial, or set individual
+            units. You can also change the appearance in Settings.
           </p>
         </section>
         <section aria-labelledby="widget-help">
@@ -81,26 +86,35 @@ export default function SupportPage() {
           <h2 id="alerts-help">Weather alerts</h2>
           <p>
             In 1.0.0, Morrow checks National Weather Service alerts for
-            supported US locations while the app is open. In 2.0, Apple Weather
-            provides alerts where available. Follow official local warnings and
-            emergency instructions.
+            supported US locations while the app is open. Morrow 2.1 on Android
+            also uses the National Weather Service for US alerts. On iPhone and
+            iPad, Morrow 2.0 and 2.1 use Apple Weather alerts where available.
+            Follow official local warnings and emergency instructions.
           </p>
           <p>
-            If you use optional reminders in 2.0, check the selected place and
-            connect to the internet so Morrow can confirm its time zone and
-            refresh the forecast. Check notification permissions, Focus and
-            Background App Refresh in device settings. Reminders are scheduled
-            locally and can be late or missed.
+            If you use Watches, check the selected place and connect to the
+            internet so Morrow can confirm its time zone and refresh the
+            forecast. Check notification permissions and background restrictions
+            on Android, or notification permissions, Focus and Background App
+            Refresh on iPhone and iPad. Reminders are scheduled locally and can
+            be late or missed.
           </p>
         </section>
         <section aria-labelledby="plus-help">
           <h2 id="plus-help">Subscriptions and restores</h2>
           <p>
-            There are no subscriptions in 1.0.0. If Morrow Plus is available in
-            your region in 2.0, use the Apple Account you purchased with. In
-            Morrow, open Settings, choose Morrow Plus, then Restore purchases.
-            If a purchase is pending, check its status with Apple before trying
-            again.
+            There are no subscriptions in 1.0.0. If you bought Plus, use the
+            Apple Account or Google Account you purchased with. In Morrow, open
+            Settings, choose Morrow Plus, then Restore purchases. If a payment
+            is pending, check its status in the store before trying again.
+          </p>
+          <p>
+            On Android,{' '}
+            <a href="https://play.google.com/store/account/subscriptions">
+              manage or cancel your subscription in Google Play
+            </a>
+            . If no plans appear, check your connection and which account is
+            active in Google Play. Plans may not be available for that account.
           </p>
           <p>
             You can{' '}

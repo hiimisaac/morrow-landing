@@ -8,7 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Privacy policy — Morrow',
   description:
-    'How Morrow handles location, forecasts, optional alerts, and information shared through the website and App Store app.',
+    'How Morrow handles location, searches, forecasts, alerts and purchases on iPhone, iPad and Android, and information shared through the website.',
 };
 
 const sections = [
@@ -16,7 +16,7 @@ const sections = [
   ['weather', 'Location and weather'],
   ['device', 'Information on your device'],
   ['alerts', 'Alerts and notifications'],
-  ['app-store', 'The App Store and contacting us'],
+  ['app-store', 'Purchases and feedback'],
   ['providers', 'Service providers and sharing'],
   ['retention', 'How long information stays'],
   ['choices', 'Your choices and rights'],
@@ -43,25 +43,26 @@ export default function PrivacyPage() {
         <div className="privacy-intro">
           <h1>Privacy policy</h1>
           <p className="privacy-date">
-            Last updated <time dateTime="2026-12-14">December 14, 2026</time>
+            Last updated <time dateTime="2026-12-18">December 18, 2026</time>
           </p>
           <p className="privacy-lead">
-            Weather needs a place. It doesn’t need an advertising profile.
+            You can check the weather by searching for a place or by letting
+            Morrow use your location.
           </p>
           <p>
             This policy explains how Morrow (“we,” “us,” or “our”) handles
-            information at hellomorrow.app and in Morrow for iPhone and iPad.
-            Isaac Barham provides Morrow. The services that process your
-            information depend on which version you use. For privacy questions
-            or requests, email{' '}
+            information at hellomorrow.app, in Morrow for iPhone and iPad, and
+            in Morrow 2.1 for Android. Isaac Barham provides Morrow. The
+            services that process your information depend on which version you
+            use. For privacy questions or requests, email{' '}
             <a href="mailto:privacy@hellomorrow.app">privacy@hellomorrow.app</a>
             .
           </p>
           <p>
             We do not sell personal information or use it for targeted
             advertising. The app and website do not include advertising trackers
-            or analytics SDKs. Weather providers, hosting services, and Apple’s
-            platform services still process information as described below.
+            or analytics SDKs. Weather providers, hosting services and the
+            services on your device process information as described below.
           </p>
         </div>
 
@@ -97,28 +98,43 @@ export default function PrivacyPage() {
         <section id="weather" aria-labelledby="weather-title">
           <h2 id="weather-title">2. Location and weather</h2>
           <p>
-            Both versions let you search for a place without sharing your device
-            location. If you allow location access, Morrow can use your
-            coordinates to get local weather and ask Apple for the place name.
-            Your permission settings determine whether your location is precise
-            or approximate. Morrow does not continuously track your movements.
+            <strong>Android.</strong> Once you enter two or more characters in
+            Places, Morrow sends the text to Open-Meteo when you pause typing.
+            This happens even if you never select a suggestion. For a forecast,
+            Morrow sends the place’s latitude and longitude to Open-Meteo,
+            rounded to two decimal places. In and around the US and its
+            territories, it sends the same rounded coordinates to the National
+            Weather Service to check for alerts.
           </p>
           <p>
-            <strong>Morrow 1.0.0.</strong> Open-Meteo receives your search text
-            for place suggestions and the selected place’s coordinates for
-            forecasts, air quality and UV information. For supported US
-            locations, the app also sends coordinates to the National Weather
-            Service to check active alerts while the app is open.
+            If you allow location access on Android, Morrow can ask for your
+            approximate location when you open or return to the app. It can pass
+            those coordinates to your device’s geocoding service to look up the
+            town name. That service may use a network connection. Morrow doesn’t
+            request background location access.
           </p>
           <p>
-            <strong>Morrow 2.0.</strong> Apple Maps receives your search text to
-            find places. Morrow can send coordinates to Apple to look up a place
-            name and time zone. Apple Weather receives coordinates to provide
-            forecasts and available weather alerts.
+            <strong>iPhone and iPad.</strong> With your permission, Morrow can
+            use your location for weather and ask Apple for the place name. Your
+            settings determine whether the location is precise or approximate.
+            In Morrow 2.0 and 2.1, Apple Maps receives your search text. Apple
+            can look up the place name and time zone from coordinates. Apple
+            Weather receives coordinates to provide forecasts and available
+            alerts.
           </p>
           <p>
-            These requests go from your device to the relevant providers. They
-            also receive connection information such as your IP address.
+            <strong>iPhone and iPad, version 1.0.0.</strong> Open-Meteo receives
+            your search text for place suggestions and the selected place’s
+            coordinates for forecasts, air quality and UV information. For
+            supported US locations, the app also sends coordinates to the
+            National Weather Service to check active alerts while the app is
+            open.
+          </p>
+          <p>
+            Morrow does not continuously track your movements. Requests go from
+            your device to the relevant providers. They also receive connection
+            information such as your IP address. Android weather and search
+            requests identify the app and its version.
           </p>
         </section>
 
@@ -126,28 +142,34 @@ export default function PrivacyPage() {
           <h2 id="device-title">3. Information on your device</h2>
           <p>
             Morrow stores saved places, coordinates, preferences and recent
-            forecasts on your device. Neither version requires a Morrow account.
-            Your device backups may include app data. Background updates can
-            reuse saved coordinates without requesting a new device location.
-            Your operating system decides when updates run.
+            forecasts on your device. You don’t need a Morrow account. Widgets
+            and Watches can refresh the forecast using saved coordinates while
+            the app is closed. Your operating system decides when updates run.
           </p>
           <p>
-            In 1.0.0, widgets receive place labels and forecast values without
-            coordinates. In 2.0, the app and widgets use shared storage on your
-            device for places, coordinates, forecasts, preferences and
-            subscription access. The app also stores your personalized settings,
-            notification rules, forecast changes and review prompt history
-            locally.
+            <strong>Android.</strong> Morrow saves personal Lenses, Watch rules
+            and recent changes to your plans locally. The journal shows up to
+            seven days of changes even if notifications are off. Morrow opts out
+            of Android cloud backup.
+          </p>
+          <p>
+            <strong>iPhone and iPad.</strong> Your device backups may include
+            app data. In 1.0.0, widgets receive place labels and forecast values
+            without coordinates. In 2.0 and 2.1, the app and widgets use shared
+            storage on your device for places, coordinates, forecasts,
+            preferences and subscription access. The app also stores your
+            personalized settings, notification rules, forecast changes and
+            review prompt history locally.
           </p>
         </section>
 
         <section id="alerts" aria-labelledby="alerts-title">
           <h2 id="alerts-title">4. Alerts and notifications</h2>
           <p>
-            Morrow 1.0.0 checks weather alerts while the app is open. In 2.0, if
-            you enable optional reminders and allow notifications, Morrow
-            schedules them on your device using the selected place’s forecast.
-            Neither version uses a Morrow push notification service.
+            Morrow 1.0.0 checks weather alerts while the app is open. In 2.0 and
+            2.1, if you enable Watches and allow notifications, Morrow uses the
+            selected place’s forecast to prepare notifications on your device.
+            Morrow does not run a push notification service.
           </p>
           <p>
             Widgets and notifications can show a place or personal plans on your
@@ -157,26 +179,39 @@ export default function PrivacyPage() {
         </section>
 
         <section id="app-store" aria-labelledby="app-store-title">
-          <h2 id="app-store-title">5. The App Store and contacting us</h2>
+          <h2 id="app-store-title">5. Purchases and feedback</h2>
           <p>
-            Morrow is distributed through the Apple App Store. Apple’s privacy
+            <strong>Google Play.</strong> On Android, Morrow asks Google Play
+            for available plans and the status of your Plus purchases. It uses a
+            purchase token to acknowledge an order with Google Play and saves
+            the time it last confirmed access on your device. The app can check
+            active or pending purchases in the background. Google handles
+            payments. Morrow does not receive your card details. See{' '}
+            <a href="https://policies.google.com/privacy">
+              Google’s privacy policy
+            </a>{' '}
+            for how Google handles account, device, diagnostic and purchase
+            information.
+          </p>
+          <p>
+            <strong>App Store.</strong> On iPhone and iPad, Apple’s privacy
             policy governs information it processes for your Apple Account,
             purchases, downloads, and App Store use. Morrow 1.0.0 has no
-            subscriptions. Where Morrow Plus is available in 2.0, Apple handles
-            payments and tells the app about your subscription status. Morrow
-            does not receive your payment details. See{' '}
+            subscriptions. Where Morrow Plus is available in 2.0 and 2.1, Apple
+            handles payments and tells the app about your subscription status.
+            Morrow does not receive your payment details. See{' '}
             <a href="https://www.apple.com/legal/privacy/">
               Apple’s privacy policy
             </a>{' '}
             for details and available choices.
           </p>
           <p>
-            In 2.0, Send Feedback opens an editable email draft with your app
-            version, device model and system version. It does not add your
-            location. If you email us, we receive your email address and
-            anything you include in the message. We use this information to
-            respond, provide support, and handle your request. Please only send
-            the information needed for us to help.
+            <strong>Feedback.</strong> In 2.0 and 2.1, Send Feedback opens an
+            editable email draft with your app version, device model and system
+            version. It does not add your location. If you email us, we receive
+            your email address and anything you include in the message. We use
+            this information to respond, provide support, and handle your
+            request. Please only send the information needed for us to help.
           </p>
         </section>
 
@@ -193,11 +228,16 @@ export default function PrivacyPage() {
             </li>
             <li>
               <a href="https://www.apple.com/legal/privacy/">Apple</a> provides
-              platform services and App Store distribution for both versions,
-              plus map search, weather and purchases in 2.0.
+              platform services and App Store distribution on iPhone and iPad,
+              plus map search, weather and purchases in 2.0 and 2.1.
             </li>
             <li>
-              In 1.0.0 only,{' '}
+              <a href="https://policies.google.com/privacy">Google</a> provides
+              Google Play distribution and billing. Your device’s location and
+              geocoding providers depend on your Android device.
+            </li>
+            <li>
+              On Android and in Morrow 1.0.0 for iPhone and iPad,{' '}
               <a href="https://open-meteo.com/en/terms">Open-Meteo</a> provides
               place search and weather information, and the{' '}
               <a href="https://www.weather.gov/privacy">
@@ -227,27 +267,30 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Updates and subscriptions.</strong> Data from 1.0.0 may
-              remain on your device after an update. In 2.0, personalized
-              settings and notification rules can remain saved locally after
-              Plus ends. Deleting the app and its data removes local records. It
-              does not cancel an App Store subscription.
+              remain on your device after an update. In 2.0 and 2.1,
+              personalized settings and notification rules can remain saved
+              locally after Plus ends. Deleting the app and its data removes
+              local records. It does not cancel an App Store or Google Play
+              subscription.
             </li>
             <li>
               <strong>Support and feedback.</strong> We keep information needed
               to resolve your request, investigate issues, and maintain
               necessary records. You can ask us to delete it. Information held
-              by Apple and other providers is also subject to their retention
-              policies.
+              by Apple, Google and other providers is also subject to their
+              retention policies.
             </li>
             <li>
               <strong>Operational records.</strong> Hosting, weather, and alert
               providers retain technical logs according to their service
-              settings and policies. For 1.0.0 requests,{' '}
-              <a href="https://open-meteo.com/en/terms">Open-Meteo</a> says its
-              troubleshooting logs may include coordinates and are deleted after
-              90 days. Deleting app data does not delete those providers’ logs.
-              Some information may need to be retained to meet legal obligations
-              or resolve security issues.
+              settings and policies. Morrow 2.1 on Android and 1.0.0 on iPhone
+              and iPad send requests to{' '}
+              <a href="https://open-meteo.com/en/terms">Open-Meteo</a>.
+              Open-Meteo says its troubleshooting logs may include coordinates
+              and that it deletes individual logs after 90 days. Deleting app
+              data does not delete those providers’ logs. Some information may
+              need to be retained to meet legal obligations or resolve security
+              issues.
             </li>
           </ul>
         </section>
@@ -259,10 +302,11 @@ export default function PrivacyPage() {
             continue using place search. You can remove saved places in Morrow,
             manage background refresh and notifications in your device settings,
             and remove local app data through your operating system. Manage
-            backups separately. In 2.0 you can also disable reminders in the app
-            and{' '}
-            <a href="https://apps.apple.com/account/subscriptions">
-              manage subscriptions with Apple
+            backups separately. In 2.0 and 2.1 you can also disable Watches in
+            the app. Manage subscriptions through{' '}
+            <a href="https://apps.apple.com/account/subscriptions">Apple</a> or{' '}
+            <a href="https://play.google.com/store/account/subscriptions">
+              Google Play
             </a>
             .
           </p>
