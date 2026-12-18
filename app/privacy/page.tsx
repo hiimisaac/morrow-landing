@@ -60,9 +60,9 @@ export default function PrivacyPage() {
           </p>
           <p>
             We do not sell personal information or use it for targeted
-            advertising. The app and website do not include advertising trackers
-            or analytics SDKs. Weather providers, hosting services and the
-            services on your device process information as described below.
+            advertising. The app and website do not include advertising
+            trackers. Weather providers, hosting services and the services on
+            your device process information as described below.
           </p>
         </div>
 
@@ -181,12 +181,18 @@ export default function PrivacyPage() {
         <section id="app-store" aria-labelledby="app-store-title">
           <h2 id="app-store-title">5. Purchases and feedback</h2>
           <p>
-            <strong>Google Play.</strong> On Android, Morrow asks Google Play
-            for available plans and the status of your Plus purchases. It uses a
-            purchase token to acknowledge an order with Google Play and saves
-            the time it last confirmed access on your device. The app can check
-            active or pending purchases in the background. Google handles
-            payments. Morrow does not receive your card details. See{' '}
+            <strong>Google Play.</strong> On Android, Morrow checks available
+            plans and purchase status when you open or return to the app. During
+            these checks, Google Play Billing can send Google diagnostic
+            information such as billing errors, app version, device model and
+            network type. This can happen even if you never open Morrow Plus or
+            make a purchase.
+          </p>
+          <p>
+            Morrow uses a purchase token to acknowledge an order with Google
+            Play and saves the time it last confirmed access on your device. The
+            app can check active or pending purchases in the background. Google
+            handles payments. Morrow does not receive your card details. See{' '}
             <a href="https://policies.google.com/privacy">
               Google’s privacy policy
             </a>{' '}

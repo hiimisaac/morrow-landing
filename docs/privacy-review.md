@@ -17,6 +17,7 @@ Checked the release manifest and native sources at `858118b`. The Settings and P
 - `PlacesTab.kt` and `PlaceSearch.kt` send queries to Open-Meteo after a pause, starting at two characters. `WeatherSource.kt` sends coordinates rounded to two decimals to Open-Meteo and, where applicable, the National Weather Service. Requests include the app version.
 - `MorrowWidget.kt` and `WatchDelivery.kt` support background weather refresh using stored coordinates and local notifications. `WatchJournal.kt` filters plan changes to seven days. The app opts out of cloud backup. Removing a widget or disabling notifications alone does not erase app data.
 - `PlaySubscriptions.kt` checks offers and purchases with Google Play and uses tokens to acknowledge purchases. The app saves a confirmation timestamp. `SubscriptionSync.kt` rechecks pending and active purchases in the background. `SettingsTab.kt` prepares an editable email with app version, model and Android version.
+- Google Play Billing 9.2.1 can queue billing results and error details for Google’s logging service. Its transport can include app version, device model and network type. Release tests saw successful log requests on Android 13 and 17, including before any Plus interaction on Android 13. The tests did not inspect request bodies. Review diagnostic collection, sharing and retention in the Play Data safety form even for free users.
 
 ## Operator checks before publication
 
