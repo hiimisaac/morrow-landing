@@ -6,7 +6,7 @@ import './changelog.css';
 
 export const metadata: Metadata = {
   title: 'Changelog — Morrow',
-  alternates: { canonical: 'https://changelog.hellomorrow.app/' },
+  alternates: { canonical: 'https://hellomorrow.app/changelog' },
   description:
     'What changed in Morrow for iPhone and iPad, with release dates, fixes and notes from development.',
 };
