@@ -29,14 +29,19 @@ export default function TermsPage() {
         <div className="privacy-intro">
           <h1>Terms of use</h1>
           <p className="privacy-date">
-            Last updated <time dateTime="2026-12-14">December 14, 2026</time>
+            Last updated <time dateTime="2026-12-18">December 18, 2026</time>
           </p>
           <p>
-            Morrow is provided by Isaac Barham and licensed to you under Apple’s{' '}
+            Isaac Barham provides Morrow. On iPhone and iPad, Morrow is licensed
+            to you under Apple’s{' '}
             <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
               Licensed Application End User License Agreement
             </a>
-            .
+            . The{' '}
+            <a href="https://play.google.com/about/play-terms/">
+              Google Play Terms of Service
+            </a>{' '}
+            apply when you download Morrow or purchase Plus through Google Play.
           </p>
         </div>
 
@@ -49,9 +54,10 @@ export default function TermsPage() {
             </strong>
           </p>
           <p>
-            Morrow 1.0.0 uses Open-Meteo for weather and the National Weather
-            Service for supported US alerts. Morrow 2.0 uses Apple Weather and
-            its{' '}
+            Morrow 2.1 on Android and Morrow 1.0.0 on iPhone and iPad use{' '}
+            <a href="https://open-meteo.com/">Open-Meteo</a> for weather and the
+            National Weather Service for supported US alerts. Morrow 2.0 and 2.1
+            on iPhone and iPad use Apple Weather and its{' '}
             <a href="https://weatherkit.apple.com/legal-attribution.html">
               data sources
             </a>
@@ -62,15 +68,32 @@ export default function TermsPage() {
         <section aria-labelledby="plus-terms">
           <h2 id="plus-terms">Morrow Plus</h2>
           <p>
-            Morrow 1.0.0 has no subscriptions. In 2.0, forecasts and standard
-            widgets remain free. Where available, Morrow Plus is an optional App
-            Store subscription for additional personalized features.
+            Morrow 1.0.0 has no subscriptions. In 2.0 and 2.1, forecasts,
+            standard widgets and your first personal Lens are free. Where
+            available, a Plus subscription lets you save more personal Lenses,
+            use Watches and choose a Lens for your widget.
           </p>
           <p>
-            In the US, Plus costs $2.99 per month or $19.99 per year. The
-            monthly plan has no free trial. Eligible annual subscribers get
-            seven days free, then pay $19.99 per year unless canceled. The App
-            Store shows your local price and trial eligibility before purchase.
+            <strong>Google Play.</strong> If plans are available on your Android
+            device, Google Play shows the price, billing period and any trial
+            before you subscribe. Google Play charges you when you subscribe or
+            when your free trial ends. Your subscription renews automatically.
+            To avoid the next charge,{' '}
+            <a href="https://play.google.com/store/account/subscriptions">
+              cancel in Google Play
+            </a>{' '}
+            before the trial or current billing period ends. See{' '}
+            <a href="https://support.google.com/googleplay/answer/2479637">
+              Google Play’s refund policies
+            </a>{' '}
+            for help with a charge.
+          </p>
+          <p>
+            <strong>App Store.</strong> In the US, Plus costs $2.99 per month or
+            $19.99 per year. The monthly plan has no free trial. Eligible annual
+            subscribers get seven days free, then pay $19.99 per year unless
+            canceled. The App Store shows your local price and trial eligibility
+            before purchase.
           </p>
           <p>
             Apple charges your Apple Account when you confirm a purchase or when
@@ -80,8 +103,12 @@ export default function TermsPage() {
             <a href="https://apps.apple.com/account/subscriptions">
               manage or cancel your subscription with Apple
             </a>
-            . Deleting the app does not cancel your subscription. Apple handles{' '}
+            . Apple handles{' '}
             <a href="https://reportaproblem.apple.com/">refund requests</a>.
+          </p>
+          <p>
+            Deleting Morrow does not cancel your subscription. Use the store
+            where you subscribed to manage it.
           </p>
         </section>
         <section aria-labelledby="contact-terms">
