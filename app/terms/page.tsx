@@ -29,7 +29,7 @@ export default function TermsPage() {
         <div className="privacy-intro">
           <h1>Terms of use</h1>
           <p className="privacy-date">
-            Last updated <time dateTime="2026-12-18">December 18, 2026</time>
+            Last updated <time dateTime="2026-12-29">December 29, 2026</time>
           </p>
           <p>
             Isaac Barham provides Morrow. On iPhone and iPad, Morrow is licensed
@@ -72,6 +72,12 @@ export default function TermsPage() {
             standard widgets and your first personal Lens are free. Where
             available, a Plus subscription lets you save more personal Lenses,
             use Watches and choose a Lens for your widget.
+          </p>
+          <p>
+            Starting with Morrow 2.3 on iPhone and iPad, forecasts and standard
+            widgets are free. Where available, you need Morrow Plus to save new
+            Custom Lenses. If you upgrade from 2.1, you can keep viewing and
+            editing your first personal lens without a subscription.
           </p>
           <p>
             <strong>Google Play.</strong> If plans are available on your Android
