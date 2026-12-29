@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <div className="privacy-intro">
           <h1>Privacy policy</h1>
           <p className="privacy-date">
-            Last updated <time dateTime="2026-12-18">December 18, 2026</time>
+            Last updated <time dateTime="2026-12-29">December 29, 2026</time>
           </p>
           <p className="privacy-lead">
             You can check the weather by searching for a place or by letting
@@ -121,6 +121,12 @@ export default function PrivacyPage() {
             can look up the place name and time zone from coordinates. Apple
             Weather receives coordinates to provide forecasts and available
             alerts.
+          </p>
+          <p>
+            Starting with Morrow 2.3 for iPhone and iPad, when you view a lens
+            that uses wave data, Morrow chooses a nearby buoy on your device and
+            requests its readings from NOAA&apos;s National Data Buoy Center.
+            Morrow sends the buoy&apos;s ID, not your coordinates.
           </p>
           <p>
             <strong>iPhone and iPad, version 1.0.0.</strong> Open-Meteo receives
@@ -250,6 +256,13 @@ export default function PrivacyPage() {
                 National Weather Service
               </a>{' '}
               provides US alerts.
+            </li>
+            <li>
+              <a href="https://www.ndbc.noaa.gov/">
+                NOAA National Data Buoy Center
+              </a>{' '}
+              provides wave and wind observations to Morrow 2.3 and later for
+              iPhone and iPad.
             </li>
           </ul>
           <p>
