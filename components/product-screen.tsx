@@ -32,7 +32,7 @@ const screens = [
     icon: SunDim,
     image: 'my-day',
     alt: 'My Day compares the week with a saved personal lens.',
-    text: 'Set a time for your walk and choose how much rain and wind you’re comfortable with. My Day finds your best window. Your first personal lens is free.',
+    text: 'This screenshot is from Morrow 2.1. Set a time for your walk and choose how much rain and wind you’re comfortable with. My Day finds your best window, and your first personal lens is free. Starting with Morrow 2.3, you need Plus to save new Custom Lenses.',
   },
   {
     label: 'Watches',

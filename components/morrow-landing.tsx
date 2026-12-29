@@ -155,15 +155,21 @@ export function MorrowLanding() {
             <div>
               <h2 id="plus-title">Morrow Plus</h2>
               <p>
-                Forecasts, standard Home Screen widgets and one personal lens
-                are free. No ads or Morrow account required.
+                Forecasts and standard Home Screen widgets are free. No ads or
+                Morrow account required.
               </p>
               <AppStoreLink />
             </div>
             <div className="billing">
               <p>
-                Plus adds more personal lenses, Watches and personal lens
-                widgets for your Home Screen and Lock Screen.
+                Plus adds personal lenses, Watches and personal lens widgets for
+                your Home Screen and Lock Screen.
+              </p>
+              <p>
+                In Morrow 2.0 and 2.1, your first personal lens is free.
+                Starting with Morrow 2.3 on iPhone and iPad, you need Plus to
+                save new Custom Lenses. If you upgrade from 2.1, your first
+                personal lens stays free.
               </p>
               <p>
                 <strong>$2.99 monthly or $19.99 annually in the US.</strong>{' '}
